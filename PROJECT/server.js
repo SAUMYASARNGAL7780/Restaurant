@@ -17,10 +17,10 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// ✅ Handle Sign In
+//  Handle Sign In
 app.post('/signin', (req, res) => {
   const { email, password } = req.body;
-  console.log(`🔑 Signin request: ${email} | ${password}`);
+  console.log(` Signin request: ${email} | ${password}`);
 
   if (email && password) {
     res.json({ message: `Welcome back, ${email}!` });
@@ -29,11 +29,11 @@ app.post('/signin', (req, res) => {
   }
 });
 
-// ✅ Handle Registration
+//  Handle Registration
 app.post('/register', (req, res) => {
   const { name, email, phone, password, 'confirm-password': confirmPassword } = req.body;
 
-  console.log('📝 New registration:', { name, email, phone, password, confirmPassword });
+  console.log(' New registration:', { name, email, phone, password, confirmPassword });
 
   if (!name || !email || !phone || !password || !confirmPassword) {
     return res.status(400).json({ error: 'All fields are required' });
@@ -46,10 +46,10 @@ app.post('/register', (req, res) => {
   res.json({ message: `Thank you for registering, ${name}!` });
 });
 
-// ✅ Handle Checkout
+//  Handle Checkout
 app.post('/checkout', (req, res) => {
   const cart = req.body.cart;
-  console.log('🛒 Checkout request received:', cart);
+  console.log(' Checkout request received:', cart);
 
   if (!cart || Object.keys(cart).length === 0) {
     return res.status(400).json({ error: 'Cart is empty' });
@@ -58,12 +58,12 @@ app.post('/checkout', (req, res) => {
   res.json({ message: 'Order placed successfully!' });
 });
 
-// 🛠 Optional test route
+//  Optional test route
 app.get('/test', (req, res) => {
   res.json({ message: 'API is working!' });
 });
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
+  console.log(` Server running at http://localhost:${PORT}`);
 });
